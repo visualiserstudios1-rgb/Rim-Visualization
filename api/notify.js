@@ -146,9 +146,9 @@ module.exports = async function handler(req, res) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'RimViz <orders@rim-visualizer.com>',
+        from: 'Rim Visualizer <orders@rim-visualizer.com>',
         to: customerEmail,
-        subject: `Your RimViz Order is Confirmed — ${orderId}`,
+        subject: `Your Rim Visualizer Order is Confirmed — ${orderId}`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
             <div style="background: #000000; padding: 40px 32px; text-align: center;">
@@ -187,7 +187,7 @@ module.exports = async function handler(req, res) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'RimViz Orders <orders@rim-visualizer.com>',
+        from: 'Rim Visualizer Orders <orders@rim-visualizer.com>',
         to: 'visualiserstudios1@gmail.com',
         subject: `🔔 New Order — ${orderId} — ${customerName}`,
         html: `

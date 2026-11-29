@@ -62,7 +62,7 @@ export function AdminPage({ isMobile }) {
           </svg>
         </div>
         <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1d1d1f', marginBottom: '8px' }}>Admin Login</h1>
-        <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '28px' }}>RimViz order management</p>
+        <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '28px' }}>Rim Visualizer order management</p>
         <input type="password" placeholder="Enter password" value={password}
           onChange={e => setPassword(e.target.value)} onKeyDown={e => e.key === 'Enter' && login()}
           style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', border: '1px solid #d1d5db', fontSize: '16px', marginBottom: '12px', outline: 'none', boxSizing: 'border-box' }} />
