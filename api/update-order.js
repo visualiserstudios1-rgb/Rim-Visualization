@@ -44,9 +44,9 @@ module.exports = async function handler(req, res) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: 'RimViz <orders@rim-visualizer.com>',
+          from: 'Rim Visualizer <orders@rim-visualizer.com>',
           to: order.customerEmail,
-          subject: `Your RimViz Visualisation is Ready — ${orderId}`,
+          subject: `Your Rim Visualizer Visualisation is Ready — ${orderId}`,
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto;">
               <div style="background: #000; padding: 40px 32px; text-align: center;">
