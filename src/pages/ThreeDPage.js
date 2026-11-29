@@ -1,6 +1,7 @@
 // src/pages/ThreeDPage.js
 
 import { NavBar, DropdownMenu, SearchBar } from '../components/NavBar';
+import { C, FONT, DISPLAY } from '../theme';
 
 export function ThreeDPage({ isMobile, isTablet, setPage, menuOpen, setMenuOpen, searchOpen, setSearchOpen, searchText, setSearchText, handleStartNow, scrollTo }) {
   const bodyFontSize = isMobile ? '15px' : isTablet ? '16px' : '18px';
@@ -10,21 +11,21 @@ export function ThreeDPage({ isMobile, isTablet, setPage, menuOpen, setMenuOpen,
   const onSelect = (target) => { target.action(); setSearchOpen(false); setSearchText(''); };
 
   return (
-    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: 'white', fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif' }}>
+    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: C.canvas, color: C.ink, fontFamily: FONT }}>
       {searchOpen && <SearchBar searchText={searchText} setSearchText={setSearchText} searchTargets={searchTargets} onSelect={onSelect} onClose={() => { setSearchOpen(false); setSearchText(''); }} />}
-      <NavBar isMobile={isMobile} onHome={() => { setPage('home'); setMenuOpen(false); }} onSearch={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }} onMenu={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }} />
+      <NavBar isMobile={isMobile} menuOpen={menuOpen} onStart={handleStartNow} onHome={() => { setPage('home'); setMenuOpen(false); }} onSearch={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }} onMenu={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }} />
       {menuOpen && <DropdownMenu isMobile={isMobile} items={buildMenuItems({ setPage, setMenuOpen, handleStartNow, scrollTo })} />}
 
       <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
-        <p style={{ fontSize: isMobile ? '60px' : '80px', marginBottom: '24px' }}>🔧</p>
-        <h1 style={{ fontSize: isMobile ? '36px' : isTablet ? '48px' : '64px', fontWeight: '300', color: 'black', marginBottom: '16px', letterSpacing: '-2px' }}>
-          Coming <span style={{ fontWeight: '700' }}>Soon</span>
+        <span aria-hidden="true" style={{ width: '72px', height: '72px', borderRadius: '50%', border: `12px solid ${C.ink}`, boxSizing: 'border-box', marginBottom: '32px', boxShadow: `inset 0 0 0 4px ${C.canvas}, inset 0 0 0 7px ${C.ink}` }} />
+        <h1 style={{ fontFamily: DISPLAY, fontWeight: 600, letterSpacing: '-0.015em', fontSize: isMobile ? '44px' : isTablet ? '56px' : '72px', lineHeight: 1.07, color: C.ink, margin: '0 0 20px' }}>
+          3D visualisation.<br /><span style={{ color: C.inkSoft }}>Coming soon.</span>
         </h1>
-        <p style={{ fontSize: bodyFontSize, color: '#6b7280', fontWeight: '300', maxWidth: '500px', lineHeight: 1.8, marginBottom: '40px' }}>
+        <p style={{ fontSize: bodyFontSize, color: C.inkSoft, maxWidth: '500px', lineHeight: 1.6, marginBottom: '32px' }}>
           We are working hard on our 3D Visualization feature. Stay tuned!
         </p>
-        <button onClick={() => setPage('home')} style={{ padding: '14px 36px', borderRadius: '9999px', backgroundColor: 'black', color: 'white', fontSize: '16px', fontWeight: '600', border: 'none', cursor: 'pointer' }}>
-          Go Back Home
+        <button onClick={() => setPage('home')} className="rv-btn rv-btn-primary" style={{ padding: '17px 28px', fontSize: '19px' }}>
+          Go back home
         </button>
       </div>
     </div>

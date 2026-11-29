@@ -36,50 +36,49 @@ export const PACKAGES = [
 
 const css = `
 .pkg-wrap { margin: 8px 0 24px; }
-.pkg-label { font-size: 15px; font-weight: 500; color: #374151; margin-bottom: 10px; display: block; }
-.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; padding-top: 10px; }
 .pkg-card {
-  position: relative; background: #fff; border: 1.5px solid #e5e7eb; border-radius: 16px;
-  transition: border-color .15s, box-shadow .15s;
+  position: relative; background: #fff; border: 1px solid #d2d2d7; border-radius: 18px;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
 }
-.pkg-card:hover { border-color: #9ca3af; }
-.pkg-card.active { border-color: #000; box-shadow: 0 0 0 1px #000; }
+.pkg-card:hover { border-color: #1d1d1f; }
+.pkg-card.active { border-color: #1d1d1f; box-shadow: 0 0 0 1px #1d1d1f; background: #fff; }
 .pkg-select {
   all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer;
-  padding: 20px 16px 12px; text-align: left; font-family: inherit;
+  padding: 22px 18px 14px; text-align: left; font-family: inherit;
 }
-.pkg-select:focus-visible { outline: 2px solid #000; outline-offset: 2px; border-radius: 14px; }
+.pkg-select:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; border-radius: 16px; }
 .pkg-tag {
-  position: absolute; top: -10px; left: 16px; background: #000; color: #fff;
-  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  position: absolute; top: -10px; left: 18px; background: #1d1d1f; color: #f5f5f7;
+  font-family: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 980px; letter-spacing: -0.01em;
 }
-.pkg-name { font-size: 13px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; }
-.pkg-price { font-size: 28px; font-weight: 700; color: #111; margin: 8px 0 4px; }
-.pkg-summary { font-size: 13px; color: #6b7280; margin: 0 0 12px; }
-.pkg-line { font-size: 14px; color: #374151; margin: 4px 0; }
+.pkg-name { font-family: inherit; font-size: 14px; font-weight: 600; color: #6e6e73; letter-spacing: 1px; }
+.pkg-price { font-family: inherit; font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: #1d1d1f; margin: 10px 0 6px; }
+.pkg-summary { font-size: 14px; color: #6e6e73; margin: 0 0 12px; }
+.pkg-line { font-size: 15px; color: #1d1d1f; margin: 4px 0; font-weight: 500; }
 .pkg-check {
   position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; border-radius: 50%;
-  border: 1.5px solid #d1d5db; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid #d2d2d7; display: flex; align-items: center; justify-content: center;
   font-size: 12px; color: #fff; pointer-events: none;
 }
-.pkg-card.active .pkg-check { background: #000; border-color: #000; }
+.pkg-card.active .pkg-check { background: #1d1d1f; border-color: #1d1d1f; }
 .pkg-toggle {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 16px; border-top: 1px solid #f0f0f0; font-family: inherit;
-  font-size: 13px; font-weight: 600; color: #111;
+  padding: 12px 18px; border-top: 1px solid #e8e8ed; font-family: inherit;
+  letter-spacing: -0.01em; font-size: 14px; font-weight: 400; color: #1d1d1f;
 }
-.pkg-toggle:focus-visible { outline: 2px solid #000; outline-offset: -2px; border-radius: 0 0 14px 14px; }
+.pkg-toggle:focus-visible { outline: 2px solid #1d1d1f; outline-offset: -3px; }
 .pkg-chevron { transition: transform .2s; font-size: 12px; }
 .pkg-toggle[aria-expanded="true"] .pkg-chevron { transform: rotate(180deg); }
 .pkg-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
 .pkg-panel.open { grid-template-rows: 1fr; }
 .pkg-panel > div { overflow: hidden; }
-.pkg-panel-inner { padding: 0 16px 16px; }
-.pkg-list { margin: 0 0 10px; padding-left: 18px; font-size: 13px; color: #374151; line-height: 1.55; }
+.pkg-panel-inner { padding: 0 18px 18px; }
+.pkg-list { margin: 0 0 10px; padding-left: 18px; font-size: 14px; color: #1d1d1f; line-height: 1.55; }
 .pkg-list li { margin-bottom: 6px; }
-.pkg-best { font-size: 12.5px; color: #6b7280; background: #f9fafb; border-radius: 10px; padding: 10px 12px; margin: 0; }
-@media (max-width: 640px) { .pkg-grid { grid-template-columns: 1fr; gap: 18px; } }
+.pkg-best { font-size: 13px; color: #6e6e73; background: #f5f5f7; border-radius: 12px; padding: 10px 12px; margin: 0; }
+@media (max-width: 640px) { .pkg-grid { grid-template-columns: 1fr; gap: 20px; } }
 @media (prefers-reduced-motion: reduce) { .pkg-panel, .pkg-chevron { transition: none; } }
 `;
 
@@ -89,8 +88,7 @@ export default function PackageSelector({ selected, onSelect }) {
   return (
     <div className="pkg-wrap">
       <style>{css}</style>
-      <span className="pkg-label">Choose Your Package *</span>
-      <div className="pkg-grid" role="radiogroup" aria-label="Package">
+      <div className="pkg-grid" role="radiogroup" aria-label="Choose your package">
         {PACKAGES.map((p) => {
           const active = selected === p.id;
           const open = openId === p.id;
