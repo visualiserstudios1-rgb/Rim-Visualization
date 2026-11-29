@@ -118,14 +118,14 @@ export function HomePage({ isMobile, isTablet, page, setPage, menuOpen, setMenuO
 
   const facts = [
     { v: 'Under 3 h', k: 'Typical delivery time' },
-    { v: '17–23″',    k: 'Rim sizes covered' },
+    { v: '16–23″',    k: 'Rim sizes covered' },
     { v: '1 free',    k: 'Modification with every package' },
     { v: `R${PACKAGES[0].price}`, k: 'Starting price' },
   ];
 
   const steps = [
     { n: '1', t: 'Snap your car.',         d: 'A clear side-on photo works best. JPG or PNG, straight from your phone.' },
-    { n: '2', t: 'Add the rims you like.', d: 'A photo or screenshot of the rim, plus the size you want, from 17″ to 23″.' },
+    { n: '2', t: 'Add the rims you like.', d: 'A photo or screenshot of the rim, plus the size you want, from 16″ to 23″.' },
     { n: '3', t: 'Get your edit.',         d: 'A realistic image of your car on those rims, emailed to you, usually within 3 hours.' },
   ];
 
@@ -133,7 +133,7 @@ export function HomePage({ isMobile, isTablet, page, setPage, menuOpen, setMenuO
     { q: 'How does Rim Visualizer work?', a: 'Simply fill in your details, upload a photo of your rim and your vehicle, and submit. Our team will create a professional visualisation showing exactly how your chosen rims will look on your car.' },
     { q: 'How long does a visualisation take?', a: 'Most visualisations are delivered within 30 min to 3 hours. We will contact you directly at the email address you provided.' },
     { q: 'What image formats are accepted?', a: 'We accept JPG and PNG images only. Make sure your photos are clear and well lit for the best results.' },
-    { q: 'What rim sizes do you support?', a: 'We currently support rim sizes from 17 to 23 inches.' },
+    { q: 'What rim sizes do you support?', a: 'We currently support rim sizes from 16 to 23 inches.' },
     { q: 'Is there a cost for the visualisation?', a: 'We offer three packages. Starter (R24.99) includes 1 visualisation and 1 free modification. Standard (R49.99) includes 3 visualisations and 1 free modification. Pro (R129.99) includes 10 visualisations and 5 free modifications.' },
     { q: 'How do I contact Rim Visualizer?', a: `You can reach us at ${CONTACT_EMAIL}. We typically respond within 24 hours.` },
   ];
