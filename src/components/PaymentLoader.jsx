@@ -12,16 +12,16 @@ const WIDTHS = [30, 58, 84, 100];
 const css = `
 .pl-overlay {
   position: fixed; inset: 0; z-index: 1000; display: flex; padding: 24px; overflow-y: auto;
-  background: rgba(255,255,255,0.92); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  background: rgba(244,243,240,0.96); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
   animation: pl-fade .35s ease both;
 }
 .pl-card { width: 100%; max-width: 400px; margin: auto; text-align: center; }
 .pl-brand { font-size: 15px; font-weight: 400; letter-spacing: -0.3px; color: #111; margin: 0 0 44px; }
-.pl-title { font-size: 40px; font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: #000; margin: 0 0 14px; }
-.pl-title b { font-weight: 700; }
-.pl-stage { font-size: 16px; color: #6b7280; margin: 0 0 36px; min-height: 24px; animation: pl-rise .5s ease both; }
-.pl-track { position: relative; height: 2px; border-radius: 2px; background: #e5e7eb; overflow: hidden; }
-.pl-fill { position: relative; height: 100%; background: #000; border-radius: 2px; overflow: hidden; transition: width 2.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.pl-title { font-family: inherit; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; color: #1d1d1f; margin: 0 0 14px; }
+.pl-title b { font-weight: 600; color: #1d1d1f; }
+.pl-stage { font-family: inherit; letter-spacing: -0.01em; font-size: 17px; color: #6e6e73; margin: 0 0 36px; min-height: 24px; animation: pl-rise .5s ease both; }
+.pl-track { position: relative; height: 4px; border-radius: 4px; background: #d2d2d7; overflow: hidden; }
+.pl-fill { position: relative; height: 100%; background: #1d1d1f; border-radius: 2px; overflow: hidden; transition: width 2.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .pl-fill::after {
   content: ''; position: absolute; inset: 0; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
@@ -29,9 +29,9 @@ const css = `
 }
 .pl-meta { display: flex; justify-content: space-between; margin: 12px 0 0; font-size: 12px; color: #9ca3af; font-variant-numeric: tabular-nums; }
 
-.pl-summary { margin: 32px 0 0; padding: 14px; border: 1px solid #eceef1; border-radius: 18px; background: #fff; display: flex; align-items: center; gap: 14px; text-align: left; }
+.pl-summary { margin: 32px 0 0; padding: 14px; border: none; border-radius: 18px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 14px; text-align: left; }
 .pl-thumbs { display: flex; gap: 8px; flex-shrink: 0; }
-.pl-thumb { position: relative; width: 52px; height: 52px; border-radius: 12px; overflow: hidden; }
+.pl-thumb { position: relative; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; }
 .pl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; animation: pl-reveal .6s ease both; }
 .pl-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .pl-price { flex-shrink: 0; min-width: 64px; display: flex; justify-content: flex-end; }
@@ -45,7 +45,7 @@ const css = `
 }
 .pl-name { font-size: 15px; font-weight: 600; color: #111; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: pl-rise .5s ease both; }
 .pl-sub { font-size: 13px; color: #9ca3af; margin: 0; animation: pl-rise .5s ease both; }
-.pl-amount { font-size: 20px; font-weight: 700; color: #000; letter-spacing: -0.5px; animation: pl-rise .5s ease both; }
+.pl-amount { font-family: inherit; font-size: 21px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.5px; animation: pl-rise .5s ease both; }
 
 .pl-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 32px 0 0; font-size: 12px; color: #9ca3af; }
 

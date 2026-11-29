@@ -1,36 +1,45 @@
-// src/pages/HomePage.js
+// src/pages/HomePage.js — laid out like apple.com: centred headlines, alternating white / light-grey sections,
+// black pill buttons, no bright colours. The car photos are the only colour on the page.
 
 import { useState, useEffect } from 'react';
 import ReactGA from 'react-ga4';
 import { NavBar, DropdownMenu, SearchBar } from '../components/NavBar';
-import { SkeletonImage } from '../components/SkeletonImage';
-import { IconAlert, IconLock, IconMail } from '../components/icons';
+import { BeforeAfterSlider, TransformationCard } from '../components/BeforeAfterSlider';
+import { PAIRS, HERO_PAIR } from '../data/transformations';
+import { IconAlert } from '../components/icons';
 import UploadTile from '../components/UploadTile';
 import PaymentLoader from '../components/PaymentLoader';
 import RimSizeSelect from '../components/RimSizeSelect';
 import PackageSelector, { PACKAGES } from '../components/PackageSelector';
 import { uploadToCloudinary, validateForm } from '../utils/cloudinary';
 import { buildMenuItems, buildSearchTargets } from './ThreeDPage';
+import { C, FONT, DISPLAY, R } from '../theme';
+
+const CONTACT_EMAIL = 'visualiserstudios1@gmail.com';
+
+const Label = ({ children, htmlFor, id }) => (
+  <label htmlFor={htmlFor} id={id} style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: C.ink, marginBottom: '8px' }}>{children}</label>
+);
 
 export function HomePage({ isMobile, isTablet, page, setPage, menuOpen, setMenuOpen, searchOpen, setSearchOpen, searchText, setSearchText, showForm, setShowForm, scrollTo, handleStartNow }) {
   const [formData, setFormData]         = useState({ name: '', email: '', phone: '', rimInch: '' });
   const [rimImage, setRimImage]         = useState(null);
   const [vehicleImage, setVehicleImage] = useState(null);
   const [sending, setSending]           = useState(false);
-  const [stage, setStage]             = useState(0);
+  const [stage, setStage]               = useState(0);
   const [formError, setFormError]       = useState('');
   const [packageId, setPackageId]       = useState(2);
 
   const selectedPackage = PACKAGES.find((p) => p.id === packageId) || PACKAGES[1];
 
-  const heroFontSize       = isMobile ? '36px'      : isTablet ? '52px'      : '72px';
-  const heroSubFontSize    = isMobile ? '15px'      : isTablet ? '18px'      : '22px';
-  const headingFontSize    = isMobile ? '28px'      : isTablet ? '38px'      : '48px';
-  const bodyFontSize       = isMobile ? '15px'      : isTablet ? '16px'      : '18px';
-  const sectionPadding     = isMobile ? '40px 16px' : isTablet ? '60px 32px' : '80px 24px';
-  const galleryColumns     = isMobile ? '1fr'       : 'repeat(2, 1fr)';
-  const galleryImageHeight = isMobile ? '200px'     : isTablet ? '280px'     : '400px';
-  const galleryGap         = isMobile ? '16px'      : isTablet ? '20px'      : '32px';
+  const h1Size   = isMobile ? '44px' : isTablet ? '64px' : '80px';
+  const h2Size   = isMobile ? '34px' : isTablet ? '44px' : '56px';
+  const subSize  = isMobile ? '19px' : isTablet ? '22px' : '24px';
+  const padX     = isMobile ? '20px' : isTablet ? '32px' : '40px';
+  const padY     = isMobile ? '64px' : isTablet ? '88px' : '112px';
+  const wrap     = (max = '1080px') => ({ maxWidth: max, margin: '0 auto' });
+  const headline = (size, color = C.ink) => ({ fontFamily: DISPLAY, fontWeight: 600, fontSize: size, lineHeight: 1.07, letterSpacing: '-0.015em', color, margin: 0, textWrap: 'balance' });
+  const sub      = (color = C.inkSoft) => ({ fontSize: subSize, lineHeight: 1.35, fontWeight: 400, letterSpacing: '-0.01em', color, margin: '14px auto 0', maxWidth: '640px', textWrap: 'balance' });
 
   // Form abandonment tracking
   useEffect(() => {
@@ -101,86 +110,132 @@ export function HomePage({ isMobile, isTablet, page, setPage, menuOpen, setMenuO
     }
   };
 
-  const onSelect      = (target) => { target.action(); setSearchOpen(false); setSearchText(''); };
-  const menuItems     = buildMenuItems({ setPage, setMenuOpen, handleStartNow, scrollTo });
-  const searchTargets = buildSearchTargets({ setPage, setMenuOpen, handleStartNow, scrollTo });
+  const onSelect       = (target) => { target.action(); setSearchOpen(false); setSearchText(''); };
+  const menuItems      = buildMenuItems({ setPage, setMenuOpen, handleStartNow, scrollTo });
+  const searchTargets  = buildSearchTargets({ setPage, setMenuOpen, handleStartNow, scrollTo });
+  const openTerms      = () => { setPage('terms'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const openAllResults = () => { setPage('transformations'); window.scrollTo({ top: 0 }); };
+
+  const facts = [
+    { v: 'Under 3 h', k: 'Typical delivery time' },
+    { v: '17–23″',    k: 'Rim sizes covered' },
+    { v: '1 free',    k: 'Modification with every package' },
+    { v: `R${PACKAGES[0].price}`, k: 'Starting price' },
+  ];
+
+  const steps = [
+    { n: '1', t: 'Snap your car.',         d: 'A clear side-on photo works best. JPG or PNG, straight from your phone.' },
+    { n: '2', t: 'Add the rims you like.', d: 'A photo or screenshot of the rim, plus the size you want, from 17″ to 23″.' },
+    { n: '3', t: 'Get your edit.',         d: 'A realistic image of your car on those rims, emailed to you, usually within 3 hours.' },
+  ];
+
+  const faqs = [
+    { q: 'How does Rim Visualizer work?', a: 'Simply fill in your details, upload a photo of your rim and your vehicle, and submit. Our team will create a professional visualisation showing exactly how your chosen rims will look on your car.' },
+    { q: 'How long does a visualisation take?', a: 'Most visualisations are delivered within 30 min to 3 hours. We will contact you directly at the email address you provided.' },
+    { q: 'What image formats are accepted?', a: 'We accept JPG and PNG images only. Make sure your photos are clear and well lit for the best results.' },
+    { q: 'What rim sizes do you support?', a: 'We currently support rim sizes from 17 to 23 inches.' },
+    { q: 'Is there a cost for the visualisation?', a: 'We offer three packages. Starter (R24.99) includes 1 visualisation and 1 free modification. Standard (R49.99) includes 3 visualisations and 1 free modification. Pro (R129.99) includes 10 visualisations and 5 free modifications.' },
+    { q: 'How do I contact Rim Visualizer?', a: `You can reach us at ${CONTACT_EMAIL}. We typically respond within 24 hours.` },
+  ];
+
+  const formHeading = (t) => (
+    <p style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: isMobile ? '22px' : '24px', letterSpacing: '-0.01em', margin: '16px 0 0', paddingTop: '24px', borderTop: `1px solid ${C.lineSoft}` }}>{t}</p>
+  );
 
   return (
-    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: 'white', fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif' }}>
+    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: C.canvas, color: C.ink, fontFamily: FONT }}>
+      <a href="#main" className="rv-skip">Skip to content</a>
       {searchOpen && <SearchBar searchText={searchText} setSearchText={setSearchText} searchTargets={searchTargets} onSelect={onSelect} onClose={() => { setSearchOpen(false); setSearchText(''); }} />}
-      <NavBar isMobile={isMobile} onHome={() => { setPage('home'); setMenuOpen(false); }} onSearch={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }} onMenu={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }} />
+      <NavBar isMobile={isMobile} menuOpen={menuOpen} onStart={handleStartNow} onHome={() => { setPage('home'); setMenuOpen(false); }} onSearch={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }} onMenu={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }} />
       {menuOpen && <DropdownMenu isMobile={isMobile} items={menuItems} />}
       {(menuOpen || searchOpen) && <div onClick={() => { setMenuOpen(false); setSearchOpen(false); }} style={{ position: 'fixed', inset: 0, zIndex: 99, background: 'transparent' }} />}
 
       {/* Hero */}
-      <section style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80" alt="Premium car"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center' }} />
-        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.45)' }} />
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: isMobile ? '0 20px' : '0 40px' }}>
-          <h1 style={{ fontSize: heroFontSize, fontWeight: '300', color: 'white', marginBottom: '16px', lineHeight: 1.15, letterSpacing: isMobile ? '-0.5px' : '-2px' }}>
-            Visualize Your<br /><span style={{ fontWeight: '700' }}>Perfect Rims</span>
-          </h1>
-          <p style={{ fontSize: heroSubFontSize, color: 'rgba(255,255,255,0.85)', marginBottom: '36px', fontWeight: '300', maxWidth: '600px', lineHeight: 1.6 }}>See how premium rims transform your vehicle before you buy.</p>
-          <button onClick={handleStartNow} style={{ padding: isMobile ? '12px 28px' : '14px 36px', borderRadius: '9999px', backgroundColor: 'white', color: 'black', fontSize: isMobile ? '15px' : '16px', fontWeight: '600', border: 'none', cursor: 'pointer' }}>Start Now</button>
+      <section id="main" tabIndex={-1} style={{ outline: 'none', textAlign: 'center', padding: isMobile ? `92px ${padX} 56px` : `128px ${padX} 80px` }}>
+        <div className="rv-rise" style={wrap('980px')}>
+          <p style={{ fontSize: isMobile ? '17px' : '19px', fontWeight: 600, color: C.inkSoft, margin: '0 0 10px' }}>Rim Visualizer</p>
+          <h1 style={headline(h1Size)}>See the rims on your car before you buy.</h1>
+          <p style={sub()}>Send us a photo of your car and the rims you like. We'll email you a realistic edit, usually within 3 hours.</p>
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: isMobile ? '14px' : '28px', marginTop: '32px', flexWrap: 'wrap', flexDirection: isMobile ? 'column' : 'row' }}>
+            <button onClick={handleStartNow} className="rv-btn rv-btn-primary" style={{ padding: '14px 26px', fontSize: '17px', width: isMobile ? '100%' : 'auto', maxWidth: '320px' }}>
+              Start now
+            </button>
+            <button onClick={() => scrollTo('gallery')} className="rv-link">See real results</button>
+          </div>
+          <p style={{ fontSize: '14px', color: C.inkSoft, margin: '18px 0 0' }}>From R{PACKAGES[0].price}. Secure checkout with PayFast.</p>
         </div>
+
+        <figure className="rv-rise" style={{ ...wrap('1080px'), margin: isMobile ? '48px auto 0' : '72px auto 0', animationDelay: '.1s' }}>
+          <div style={{ borderRadius: R.card, overflow: 'hidden', boxShadow: SHADOW_SOFT }}>
+            <BeforeAfterSlider before={HERO_PAIR.before} after={HERO_PAIR.after} alt={HERO_PAIR.car} aspectRatio={HERO_PAIR.ratio} eager />
+          </div>
+          <figcaption style={{ fontSize: '14px', color: C.inkSoft, marginTop: '16px' }}>
+            Real customer edit: {HERO_PAIR.car}, {HERO_PAIR.rim.replace('"', '″').toLowerCase()}. Drag to compare.
+          </figcaption>
+        </figure>
       </section>
 
       {/* Order Form */}
       {showForm && (
-        <section id="order" style={{ padding: sectionPadding, backgroundColor: 'white' }}>
-          <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: headingFontSize, fontWeight: '300', color: 'black', marginBottom: '16px', textAlign: 'center' }}>Get Your Visualization</h2>
-            <p style={{ fontSize: bodyFontSize, color: '#6b7280', textAlign: 'center', marginBottom: '40px' }}>Choose a package, fill in your details and upload your images.</p>
+        <section id="order" style={{ backgroundColor: C.alt, padding: `${padY} ${padX}` }}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? '32px' : '48px' }}>
+            <h2 style={headline(h2Size)}>Get your visualisation.</h2>
+            <p style={sub()}>Choose a package, add two photos and pay securely.</p>
+          </div>
+          <div style={{ ...wrap('880px'), backgroundColor: C.surface, borderRadius: R.card, padding: isMobile ? '24px 18px' : '44px 48px' }}>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {formError && (
-                <div style={{ padding: '12px 16px', backgroundColor: '#fef2f2', borderRadius: '8px', border: '1px solid #fecaca', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <IconAlert size={15} color="#dc2626" />
-                  <p style={{ color: '#dc2626', fontSize: '14px', margin: 0 }}>{formError}</p>
+                <div role="alert" style={{ padding: '14px 16px', backgroundColor: C.alt, borderRadius: R.input, display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <IconAlert size={16} color={C.danger} />
+                  <p style={{ color: C.danger, fontSize: '15px', margin: 0 }}>{formError}</p>
                 </div>
               )}
 
-              {/* Package selection */}
+              <p style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: isMobile ? '22px' : '24px', letterSpacing: '-0.01em', margin: 0 }}>Choose a package.</p>
               <PackageSelector selected={packageId} onSelect={setPackageId} />
 
-              <div style={{ maxWidth: '600px', width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {formHeading('Your details.')}
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', gap: '18px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>Full Name *</label>
-                  <input type="text" placeholder="John Doe" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} maxLength={100}
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }} />
-                </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>Email Address *</label>
-                  <input type="email" placeholder="you@example.com" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} maxLength={200}
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }} />
+                  <Label htmlFor="f-name">Full name</Label>
+                  <input id="f-name" autoComplete="name" aria-required="true" className="rv-input" type="text" placeholder="Thabo Mokoena" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} maxLength={100} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>Phone Number (Optional)</label>
-                  <input type="tel" placeholder="+27 123 456 789" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} maxLength={20}
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #d1d5db', fontSize: '16px', outline: 'none', boxSizing: 'border-box' }} />
+                  <Label htmlFor="f-email">Email address</Label>
+                  <input id="f-email" autoComplete="email" aria-required="true" className="rv-input" type="email" placeholder="you@example.com" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} maxLength={200} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>Desired Rim Size *</label>
-                  <RimSizeSelect value={formData.rimInch} onChange={(size) => setFormData({ ...formData, rimInch: size })} />
+                  <Label htmlFor="f-phone">Phone (optional)</Label>
+                  <input id="f-phone" autoComplete="tel" className="rv-input" type="tel" placeholder="+27 123 456 789" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} maxLength={20} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>Upload Rim Image *</label>
-                  <UploadTile file={rimImage} onChange={setRimImage} />
+                  <Label id="f-rim-label">Rim size</Label>
+                  <RimSizeSelect labelId="f-rim-label" value={formData.rimInch} onChange={(size) => setFormData({ ...formData, rimInch: size })} />
+                </div>
+              </div>
+
+              {formHeading('Your photos.')}
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', gap: '18px' }}>
+                <div>
+                  <Label htmlFor="f-rim-img">Rim image</Label>
+                  <UploadTile id="f-rim-img" file={rimImage} onChange={setRimImage} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>Upload Your Car Image *</label>
-                  <UploadTile file={vehicleImage} onChange={setVehicleImage} />
+                  <Label htmlFor="f-car-img">Your car image</Label>
+                  <UploadTile id="f-car-img" file={vehicleImage} onChange={setVehicleImage} />
                 </div>
-                <PaymentLoader open={sending} stage={stage} packageName={selectedPackage.name} price={selectedPackage.price} rimSize={formData.rimInch} rimFile={rimImage} carFile={vehicleImage} />
-                <div style={{ backgroundColor: '#f9fafb', borderRadius: '12px', padding: '16px', border: '1px solid #e5e7eb', textAlign: 'center' }}>
-                  <p style={{ fontSize: '14px', color: '#6b7280', margin: '0 0 4px 0' }}>Total amount due ({selectedPackage.name} package)</p>
-                  <p style={{ fontSize: '28px', fontWeight: '700', color: 'black', margin: 0 }}>R{selectedPackage.price}</p>
-                  <p style={{ fontSize: '12px', color: '#9ca3af', marginTop: '4px' }}>Secure payment via PayFast — Card &amp; EFT accepted</p>
+              </div>
+
+              <PaymentLoader open={sending} stage={stage} packageName={selectedPackage.name} price={selectedPackage.price} rimSize={formData.rimInch} rimFile={rimImage} carFile={vehicleImage} />
+
+              <div style={{ marginTop: '12px', paddingTop: '24px', borderTop: `1px solid ${C.lineSoft}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '18px', flexWrap: 'wrap' }}>
+                <div>
+                  <p style={{ fontSize: '15px', color: C.inkSoft, margin: '0 0 4px' }}>Total · {selectedPackage.name} package</p>
+                  <p style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: '40px', letterSpacing: '-0.02em', lineHeight: 1, margin: 0 }}>R{selectedPackage.price}</p>
+                  <p style={{ fontSize: '13px', color: C.inkSoft, margin: '8px 0 0' }}>Secure payment with PayFast. Card and EFT accepted.</p>
                 </div>
-                <button type="submit" disabled={sending}
-                  style={{ width: '100%', padding: '16px', borderRadius: '9999px', backgroundColor: sending ? '#666' : 'black', color: 'white', fontSize: '16px', fontWeight: '600', border: 'none', cursor: sending ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  <IconLock size={15} color="white" />
-                  {sending ? 'Securing your order' : `Pay R${selectedPackage.price} & Submit`}
+                <button type="submit" disabled={sending} className="rv-btn rv-btn-primary" style={{ padding: '15px 30px', fontSize: '17px', width: isMobile ? '100%' : 'auto' }}>
+                  {sending ? 'Securing your order…' : `Pay R${selectedPackage.price}`}
                 </button>
               </div>
             </form>
@@ -188,90 +243,118 @@ export function HomePage({ isMobile, isTablet, page, setPage, menuOpen, setMenuO
         </section>
       )}
 
-      {/* Gallery */}
-      <section id="gallery" style={{ padding: sectionPadding, backgroundColor: '#f9fafb' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: headingFontSize, fontWeight: '300', color: 'black', marginBottom: isMobile ? '24px' : '48px', textAlign: 'center' }}>Showcase Gallery</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: galleryColumns, gap: galleryGap }}>
-            {[
-              { src: 'https://i.imgur.com/uqinPfy.png', alt: 'Black rims' },
-              { src: 'https://i.imgur.com/f2jT8fm.png', alt: 'Silver rims' },
-              { src: 'https://i.imgur.com/fSkiCJy.png', alt: 'Chrome rims' },
-              { src: 'https://i.imgur.com/nsyAAcp.png', alt: 'Performance wheels' },
-            ].map((img, i) => (
-              <SkeletonImage key={i} src={img.src} alt={img.alt}
-                style={{ width: '100%', height: galleryImageHeight, objectFit: 'cover', borderRadius: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', display: 'block' }} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" style={{ padding: sectionPadding, backgroundColor: 'white' }}>
-        <div style={{ maxWidth: '768px', margin: '0 auto', textAlign: 'center' }}>
-          <h2 style={{ fontSize: headingFontSize, fontWeight: '300', color: 'black', marginBottom: '24px' }}>About Rim Visualizer</h2>
-          <p style={{ fontSize: bodyFontSize, color: '#6b7280', fontWeight: '300', lineHeight: 1.8 }}>Rim Visualizer is a South African visualisation company pioneering a new standard in automotive customisation. We give drivers the power to see their dream rims on their vehicle before committing to a purchase — eliminating guesswork and inspiring confidence.</p>
-          <p style={{ fontSize: bodyFontSize, color: '#6b7280', fontWeight: '300', lineHeight: 1.8, marginTop: '16px' }}>Simple process. Professional results. Complete clarity.</p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '48px', marginTop: '48px', flexWrap: 'wrap' }}>
-            {[{ value: '1h', label: 'Turnaround Time' }, { value: '99.9%', label: 'Satisfaction Focus' }, { value: 'SA ', label: 'Worldwide Service' }].map((stat, i) => (
-              <div key={i} style={{ textAlign: 'center' }}>
-                <p style={{ fontSize: '36px', fontWeight: '700', color: 'black', margin: 0 }}>{stat.value}</p>
-                <p style={{ fontSize: '14px', color: '#6b7280', fontWeight: '400', marginTop: '4px' }}>{stat.label}</p>
+      {/* Key facts */}
+      <section style={{ backgroundColor: C.alt, padding: `${padY} ${padX}` }}>
+        <div style={{ ...wrap('1080px'), textAlign: 'center' }}>
+          <h2 style={headline(h2Size)}>Know before you buy.</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, minmax(0,1fr))' : 'repeat(4, minmax(0,1fr))', gap: isMobile ? '36px 16px' : '24px', marginTop: isMobile ? '40px' : '64px' }}>
+            {facts.map((f) => (
+              <div key={f.k}>
+                <p style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: isMobile ? '34px' : '48px', letterSpacing: '-0.02em', lineHeight: 1.05, margin: 0 }}>{f.v}</p>
+                <p style={{ fontSize: isMobile ? '15px' : '17px', color: C.inkSoft, margin: '8px 0 0', lineHeight: 1.35 }}>{f.k}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Support */}
-      <section id="support" style={{ padding: sectionPadding, backgroundColor: '#f9fafb' }}>
-        <div style={{ maxWidth: '768px', margin: '0 auto', textAlign: 'center' }}>
-          <h2 style={{ fontSize: headingFontSize, fontWeight: '300', color: 'black', marginBottom: '24px' }}>Support</h2>
-          <p style={{ fontSize: bodyFontSize, color: '#6b7280', fontWeight: '300', lineHeight: 1.8, marginBottom: '40px' }}>Have questions? We are here to help you every step of the way.</p>
-          {[
-            { q: 'How does Rim-Visualizer work?', a: 'Simply fill in your details, upload a photo of your rim and your vehicle, and submit. Our team will create a professional visualisation showing exactly how your chosen rims will look on your car.' },
-            { q: 'How long does a visualisation take?', a: 'Most visualisations are delivered within 30 min to 3 hours. We will contact you directly at the email address you provided.' },
-            { q: 'What image formats are accepted?', a: 'We accept JPG and PNG images only. Make sure your photos are clear and well lit for the best results.' },
-            { q: 'What rim sizes do you support?', a: 'We currently support rim sizes from 17 to 23 inches.' },
-            { q: 'Is there a cost for the visualisation?', a: 'We offer three packages. Starter (R24.99) includes 1 visualisation and 1 free modification. Standard (R49.99) includes 3 visualisations and 1 free modification. Pro (R129.99) includes 10 visualisations and 5 free modifications.' },
-            { q: 'How do I contact Rim-Visualizer?', a: 'You can reach us at visualiserstudios1@gmail.com. We typically respond within 24 hours.' },
-          ].map((item, i) => (
-            <div key={i} style={{ marginBottom: '12px', textAlign: 'left', backgroundColor: 'white', borderRadius: '12px', padding: '24px 28px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', border: '1px solid #f0f0f0' }}>
-              <p style={{ fontSize: bodyFontSize, fontWeight: '600', color: '#1d1d1f', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ backgroundColor: 'black', color: 'white', borderRadius: '50%', width: '24px', height: '24px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700', flexShrink: 0 }}>{i + 1}</span>
-                {item.q}
-              </p>
-              <p style={{ fontSize: bodyFontSize, color: '#6b7280', fontWeight: '300', lineHeight: 1.8, margin: 0, paddingLeft: '34px' }}>{item.a}</p>
+      {/* How it works */}
+      <section style={{ padding: `${padY} ${padX}` }}>
+        <div style={wrap('1080px')}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? '36px' : '56px' }}>
+            <h2 style={headline(h2Size)}>How it works.</h2>
+            <p style={sub()}>Three steps, all from your phone.</p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0,1fr)' : 'repeat(3, minmax(0,1fr))', gap: isMobile ? '14px' : '20px' }}>
+            {steps.map((s) => (
+              <div key={s.n} style={{ backgroundColor: C.alt, borderRadius: R.card, padding: isMobile ? '28px 26px' : '40px 34px', minHeight: isMobile ? 'auto' : '260px', display: 'flex', flexDirection: 'column' }}>
+                <p aria-hidden="true" style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: isMobile ? '48px' : '64px', lineHeight: 1, color: C.line, margin: '0 0 auto', paddingBottom: '28px' }}>{s.n}</p>
+                <p style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: isMobile ? '24px' : '28px', letterSpacing: '-0.015em', lineHeight: 1.15, margin: '0 0 10px' }}>{s.t}</p>
+                <p style={{ fontSize: '17px', lineHeight: 1.47, color: C.inkSoft, margin: 0 }}>{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" style={{ backgroundColor: C.alt, padding: `${padY} ${padX}` }}>
+        <div style={wrap('1080px')}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? '36px' : '56px' }}>
+            <h2 style={headline(h2Size)}>Real results.</h2>
+            <p style={sub()}>Customer cars, before and after. Drag across any photo.</p>
+            <div style={{ marginTop: '18px' }}>
+              <button onClick={openAllResults} className="rv-link">See all transformations</button>
             </div>
-          ))}
-          <div style={{ marginTop: '40px', backgroundColor: 'black', borderRadius: '16px', padding: isMobile ? '32px 20px' : '40px 32px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <p style={{ color: 'white', fontSize: bodyFontSize, fontWeight: '600', marginBottom: '8px' }}>Still have questions?</p>
-            <p style={{ color: '#9ca3af', fontSize: bodyFontSize, fontWeight: '300', marginBottom: '24px' }}>We would love to hear from you.</p>
-            <a href="mailto:visualiserstudios1@gmail.com" style={{ color: 'white', fontSize: isMobile ? '14px' : bodyFontSize, fontWeight: '600', textDecoration: 'none', backgroundColor: '#1d1d1f', padding: isMobile ? '14px 20px' : '14px 32px', borderRadius: '9999px', border: '1px solid #ffffff33', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: isMobile ? '100%' : 'auto', boxSizing: 'border-box' }}>
-              <IconMail size={16} color="white" style={{ flexShrink: 0 }} />
-              <span>visualiserstudios1@gmail.com</span>
-            </a>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', gap: isMobile ? '14px' : '20px' }}>
+            {PAIRS.map((pair) => (
+              <TransformationCard key={pair.car} pair={pair} onOrder={handleStartNow} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Statement */}
+      <section id="about" style={{ backgroundColor: C.night, color: C.onNight, textAlign: 'center', padding: `${padY} ${padX}` }}>
+        <div style={wrap('860px')}>
+          <h2 style={headline(h2Size, C.onNight)}>Rims cost thousands. See them on your car first.</h2>
+          <p style={{ ...sub(C.onNightSoft), maxWidth: '700px' }}>
+            Rim Visualizer is a South African visualisation company. We give drivers the power to see their dream rims on their own vehicle before committing to a purchase — no guesswork, just confidence.
+          </p>
+          <div style={{ marginTop: '32px' }}>
+            <button onClick={handleStartNow} className="rv-btn rv-btn-light" style={{ padding: '14px 26px', fontSize: '17px' }}>Start now</button>
+          </div>
+        </div>
+      </section>
+
+      {/* Support */}
+      <section id="support" style={{ padding: `${padY} ${padX}` }}>
+        <div style={wrap('820px')}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? '28px' : '44px' }}>
+            <h2 style={headline(h2Size)}>Questions? Answers.</h2>
+          </div>
+          <div style={{ borderTop: `1px solid ${C.line}` }}>
+            {faqs.map((item, i) => (
+              <details key={item.q} className="rv-faq" open={i === 0} style={{ borderBottom: `1px solid ${C.line}` }}>
+                <summary style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 0', cursor: 'pointer' }}>
+                  <span style={{ flex: 1, fontSize: isMobile ? '18px' : '21px', fontWeight: 600, letterSpacing: '-0.01em' }}>{item.q}</span>
+                  <span className="rv-plus" aria-hidden="true" style={{ fontSize: '28px', fontWeight: 300, lineHeight: 1, color: C.inkSoft, transition: 'transform .2s' }}>+</span>
+                </summary>
+                <p style={{ fontSize: '17px', lineHeight: 1.55, color: C.inkSoft, margin: '0 0 24px', maxWidth: '680px' }}>{item.a}</p>
+              </details>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '48px', backgroundColor: C.alt, borderRadius: R.card, padding: isMobile ? '28px 22px' : '36px 40px', textAlign: 'center' }}>
+            <p style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: isMobile ? '24px' : '28px', letterSpacing: '-0.015em', margin: '0 0 8px' }}>Still have questions?</p>
+            <p style={{ fontSize: '17px', color: C.inkSoft, margin: '0 0 22px' }}>We usually reply within 24 hours.</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="rv-btn rv-btn-primary" style={{ padding: '13px 24px', fontSize: '17px' }}>Email us</a>
+            <p style={{ fontSize: '14px', color: C.inkSoft, margin: '14px 0 0' }}>{CONTACT_EMAIL}</p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer style={{ backgroundColor: 'black', color: 'white', padding: isMobile ? '32px 16px' : '48px 24px' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', marginBottom: '16px', flexWrap: 'wrap' }}>
-            <button onClick={() => { setPage('terms'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: isMobile ? '13px' : '14px', cursor: 'pointer', textDecoration: 'underline' }}>
-              Terms &amp; Conditions
-            </button>
-            <button onClick={() => { setPage('terms'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: isMobile ? '13px' : '14px', cursor: 'pointer', textDecoration: 'underline' }}>
-              Privacy Policy
-            </button>
-            <a href="mailto:visualiserstudios1@gmail.com" style={{ color: '#9ca3af', fontSize: isMobile ? '13px' : '14px', textDecoration: 'underline' }}>Contact</a>
+      <footer style={{ backgroundColor: C.alt, padding: `${isMobile ? '28px' : '36px'} ${padX}`, fontSize: '12px', lineHeight: 1.5, color: C.inkSoft }}>
+        <div style={wrap('980px')}>
+          <p style={{ margin: '0 0 14px', paddingBottom: '14px', borderBottom: `1px solid ${C.line}` }}>
+            Rim Visualizer is proudly South African. Payments are processed securely by PayFast. Visualisations are digital previews; final fitment depends on your vehicle and rim specifications.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span>Copyright © {new Date().getFullYear()} Rim Visualizer. All rights reserved.</span>
+            <span style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <button onClick={openTerms} className="rv-footlink" style={{ background: 'none', border: 'none', padding: '0 4px', cursor: 'pointer', font: 'inherit', color: C.ink }}>Terms &amp; Conditions</button>
+              <span aria-hidden="true" style={{ color: C.line }}>|</span>
+              <button onClick={openTerms} className="rv-footlink" style={{ background: 'none', border: 'none', padding: '0 4px', cursor: 'pointer', font: 'inherit', color: C.ink }}>Privacy Policy</button>
+              <span aria-hidden="true" style={{ color: C.line }}>|</span>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="rv-footlink" style={{ color: C.ink, textDecoration: 'none', padding: '0 4px' }}>Contact</a>
+            </span>
           </div>
-          <p style={{ color: '#6b7280', fontSize: isMobile ? '13px' : '14px' }}>Copyright © 2025 Rim-Visualizer. All rights reserved.</p>
         </div>
       </footer>
     </div>
   );
 }
+
+const SHADOW_SOFT = '0 30px 60px rgba(0,0,0,0.10)';

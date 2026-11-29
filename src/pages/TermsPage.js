@@ -1,6 +1,7 @@
 // src/pages/TermsPage.js
 
 import { NavBar, DropdownMenu, SearchBar } from '../components/NavBar';
+import { C, FONT, DISPLAY, R, specLabel } from '../theme';
 import { IconMail } from '../components/icons';
 import { buildMenuItems, buildSearchTargets } from './ThreeDPage';
 
@@ -27,52 +28,55 @@ export function TermsPage({ isMobile, isTablet, setPage, menuOpen, setMenuOpen, 
   const searchTargets = buildSearchTargets({ setPage, setMenuOpen, handleStartNow, scrollTo });
 
   return (
-    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: 'white', fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif' }}>
+    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: C.canvas, color: C.ink, fontFamily: FONT }}>
       {searchOpen && <SearchBar searchText={searchText} setSearchText={setSearchText} searchTargets={searchTargets} onSelect={onSelect} onClose={() => { setSearchOpen(false); setSearchText(''); }} />}
-      <NavBar isMobile={isMobile} onHome={() => { setPage('home'); setMenuOpen(false); }} onSearch={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }} onMenu={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }} />
+      <NavBar isMobile={isMobile} menuOpen={menuOpen} onStart={handleStartNow} onHome={() => { setPage('home'); setMenuOpen(false); }} onSearch={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }} onMenu={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }} />
       {menuOpen && <DropdownMenu isMobile={isMobile} items={menuItems} />}
       {(menuOpen || searchOpen) && <div onClick={() => { setMenuOpen(false); setSearchOpen(false); }} style={{ position: 'fixed', inset: 0, zIndex: 99, background: 'transparent' }} />}
 
       <div style={{ paddingTop: '52px' }}>
-        <div style={{ backgroundColor: 'black', textAlign: 'center', padding: isMobile ? '48px 20px 36px' : '80px 40px 60px' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '4px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', margin: '0 0 14px' }}>Legal</p>
-          <h1 style={{ fontSize: isMobile ? '32px' : '56px', fontWeight: '300', color: 'white', margin: 0, letterSpacing: '-1.5px', lineHeight: 1.1 }}>
-            Terms &amp; <span style={{ fontWeight: '700' }}>Conditions</span>
+        <div style={{ maxWidth: '760px', margin: '0 auto', padding: isMobile ? '40px 16px 0' : '72px 24px 0' }}>
+          <p style={{ ...specLabel(C.inkSoft), fontSize: '19px', margin: '0 0 10px' }}>Legal</p>
+          <h1 style={{ fontFamily: DISPLAY, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.07, color: C.ink, fontSize: isMobile ? '40px' : '64px', margin: 0 }}>
+            Terms &amp; Conditions.
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '14px', margin: '16px auto 0', fontWeight: '300' }}>Last updated: May 2025</p>
+          <p style={{ ...specLabel(C.inkMute), margin: '18px 0 0' }}>Last updated: May 2025</p>
         </div>
 
         <div style={{ maxWidth: '760px', margin: '0 auto', padding: sectionPadding }}>
-          <div style={{ backgroundColor: '#f9fafb', borderRadius: '12px', padding: '20px 24px', marginBottom: '40px', border: '1px solid #e5e7eb' }}>
-            <p style={{ fontSize: '15px', color: '#374151', lineHeight: 1.7, margin: 0 }}>
+          <div style={{ backgroundColor: C.alt, borderRadius: R.tile, padding: '20px 24px', marginBottom: '28px' }}>
+            <p style={{ fontSize: '15px', color: C.ink, lineHeight: 1.7, margin: 0 }}>
               Please read these Terms and Conditions carefully before using RimViz. By placing an order you confirm that you have read, understood, and agree to these terms.
             </p>
           </div>
 
-          {SECTIONS.map((s, i) => (
-            <div key={i} style={{ marginBottom: '36px', paddingBottom: '36px', borderBottom: i < SECTIONS.length - 1 ? '1px solid #f0f0f0' : 'none' }}>
-              <h2 style={{ fontSize: isMobile ? '17px' : '19px', fontWeight: '700', color: '#1d1d1f', marginBottom: '12px' }}>{s.title}</h2>
-              <p style={{ fontSize: isMobile ? '15px' : '16px', color: '#4b5563', lineHeight: 1.8, margin: 0, fontWeight: '300' }}>{s.content}</p>
-            </div>
-          ))}
+          <div style={{ borderTop: `1px solid ${C.ink}` }}>
+            {SECTIONS.map((s, i) => (
+              <div key={i} style={{ padding: isMobile ? '22px 0' : '28px 0', borderBottom: `1px solid ${C.line}` }}>
+                <h2 style={{ fontFamily: DISPLAY, fontSize: isMobile ? '20px' : '24px', fontWeight: 600, letterSpacing: '-0.01em', color: C.ink, margin: '0 0 10px', lineHeight: 1.2 }}>{s.title}</h2>
+                <p style={{ fontSize: isMobile ? '15px' : '16px', color: C.inkSoft, lineHeight: 1.7, margin: 0 }}>{s.content}</p>
+              </div>
+            ))}
+          </div>
 
-          <div style={{ backgroundColor: 'black', borderRadius: '16px', padding: '32px', textAlign: 'center', marginTop: '16px' }}>
-            <p style={{ color: 'white', fontSize: '16px', fontWeight: '600', marginBottom: '8px' }}>Questions about our terms?</p>
-            <p style={{ color: '#9ca3af', fontSize: '14px', fontWeight: '300', marginBottom: '16px' }}>We are happy to clarify anything.</p>
-            <a href="mailto:visualiserstudios1@gmail.com" style={{ color: 'white', fontSize: '15px', fontWeight: '600', textDecoration: 'none', backgroundColor: '#1d1d1f', padding: '12px 28px', borderRadius: '9999px', border: '1px solid #ffffff33', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <IconMail size={15} color="white" />
-              visualiserstudios1@gmail.com
+          <div style={{ backgroundColor: C.night, borderRadius: R.card, padding: '32px', textAlign: 'center', marginTop: '36px' }}>
+            <p style={{ color: C.onNight, fontFamily: DISPLAY, fontSize: '28px', fontWeight: 600, letterSpacing: '-0.015em', margin: '0 0 6px' }}>Questions about our terms?</p>
+            <p style={{ color: C.onNightSoft, fontSize: '15px', margin: '0 0 20px' }}>We are happy to clarify anything.</p>
+            <a href="mailto:visualiserstudios1@gmail.com" className="rv-btn rv-btn-light" style={{ fontSize: '17px', padding: '13px 24px' }}>
+              <IconMail size={15} color="#1d1d1f" />
+              Email us
             </a>
           </div>
         </div>
 
-        <footer style={{ backgroundColor: 'black', color: 'white', padding: isMobile ? '32px 16px' : '48px 24px' }}>
-          <div style={{ maxWidth: '1280px', margin: '0 auto', textAlign: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', marginBottom: '16px', flexWrap: 'wrap' }}>
-              <button onClick={() => setPage('home')} style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: '14px', cursor: 'pointer' }}>Home</button>
-              <a href="mailto:visualiserstudios1@gmail.com" style={{ color: '#9ca3af', fontSize: '14px', textDecoration: 'none' }}>Contact</a>
-            </div>
-            <p style={{ color: '#6b7280', fontSize: isMobile ? '13px' : '14px' }}>Copyright © 2025 RimViz. All rights reserved.</p>
+        <footer style={{ backgroundColor: C.canvas, borderTop: `1px solid ${C.lineSoft}`, padding: isMobile ? '24px 16px' : '32px 40px' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', alignItems: 'center', fontSize: '12px', color: C.inkSoft }}>
+            <span>Copyright © {new Date().getFullYear()} Rim Visualizer. All rights reserved.</span>
+            <span style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+              <button onClick={() => setPage('home')} style={{ background: 'none', border: 'none', color: C.ink, fontSize: '12px', cursor: 'pointer', padding: '4px', fontFamily: 'inherit' }}>Home</button>
+              <span style={{ color: C.line }}>|</span>
+              <a href="mailto:visualiserstudios1@gmail.com" style={{ color: C.ink, fontSize: '12px', padding: '4px', textDecoration: 'none' }}>Contact</a>
+            </span>
           </div>
         </footer>
       </div>

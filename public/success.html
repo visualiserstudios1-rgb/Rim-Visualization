@@ -7,8 +7,8 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f9fafb;
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f5f7;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -42,19 +42,21 @@
 
     .card {
       background: white;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 48px 40px;
       max-width: 520px;
       width: 100%;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
-      border: 1px solid #f0f0f0;
+      box-shadow: none;
+      border: 1px solid #e8e8ed;
+      
       text-align: center;
     }
 
     .checkmark {
       width: 72px;
       height: 72px;
-      background: black;
+      background: #1d1d1f;
+      
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -68,23 +70,25 @@
     }
 
     h1 {
-      font-size: 28px;
-      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 36px;
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       color: #1d1d1f;
       margin-bottom: 12px;
-      letter-spacing: -0.5px;
     }
 
     .subtitle {
       font-size: 16px;
-      color: #6b7280;
+      color: #6e6e73;
       line-height: 1.7;
       margin-bottom: 36px;
       font-weight: 300;
     }
 
     .info-box {
-      background: #f9fafb;
+      background: #f5f5f7;
       border-radius: 12px;
       padding: 20px 24px;
       margin-bottom: 32px;
@@ -94,7 +98,7 @@
 
     .info-box p {
       font-size: 14px;
-      color: #6b7280;
+      color: #6e6e73;
       margin-bottom: 4px;
     }
 
@@ -116,8 +120,9 @@
     }
 
     .step-num {
-      background: black;
-      color: white;
+      background: #1d1d1f;
+      color: #f5f5f7;
+      font-family: inherit;
       border-radius: 50%;
       width: 26px;
       height: 26px;
@@ -132,7 +137,7 @@
 
     .step p {
       font-size: 15px;
-      color: #374151;
+      color: #1d1d1f;
       line-height: 1.6;
       margin: 0;
     }
@@ -140,10 +145,12 @@
     .btn {
       display: inline-block;
       padding: 14px 36px;
-      border-radius: 9999px;
-      background: black;
+      border-radius: 980px;
+      background: #1d1d1f;
       color: white;
-      font-size: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      letter-spacing: -0.01em;
+      font-size: 17px;
       font-weight: 600;
       text-decoration: none;
       border: none;
@@ -151,17 +158,17 @@
       transition: opacity 0.2s;
     }
 
-    .btn:hover { opacity: 0.85; }
+    .btn:hover { background: #3a3a3c; }
 
     .footer-note {
       margin-top: 24px;
       font-size: 13px;
-      color: #9ca3af;
+      color: #6e6e73;
     }
 
     @media (max-width: 480px) {
       .card { padding: 36px 24px; }
-      h1 { font-size: 24px; }
+      h1 { font-size: 30px; }
     }
   </style>
 </head>
