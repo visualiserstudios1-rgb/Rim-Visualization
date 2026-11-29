@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
   const safePhone   = String(phone || '').trim().slice(0, 20);
   const safeRimSize = String(rimSize).trim().slice(0, 10);
 
-  const validRimSizes = ['17', '18', '19', '20', '21', '22', '23'];
+  const validRimSizes = ['16', '17', '18', '19', '20', '21', '22', '23'];
   if (!validRimSizes.includes(safeRimSize)) {
     return res.status(400).json({ error: 'Invalid rim size.' });
   }

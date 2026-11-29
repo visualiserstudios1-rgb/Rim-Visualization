@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 
-const SIZES = ['17', '18', '19', '20', '21', '22', '23'];
+const SIZES = ['16', '17', '18', '19', '20', '21', '22', '23'];
 
 const css = `
 .rsd { position: relative; }

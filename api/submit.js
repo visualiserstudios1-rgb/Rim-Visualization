@@ -30,7 +30,7 @@ function validateInputs({ name, email, phone, rimSize, rimImageUrl, vehicleImage
     errors.push('A valid email address is required.');
   if (phone && !/^\+?[\d\s\-().]{7,20}$/.test(phone))
     errors.push('Please enter a valid phone number.');
-  const validSizes = ['17', '18', '19', '20', '21', '22', '23'];
+  const validSizes = ['16', '17', '18', '19', '20', '21', '22', '23'];
   if (!rimSize || !validSizes.includes(rimSize))
     errors.push('Please select a valid rim size.');
   const urlRegex = /^https:\/\/res\.cloudinary\.com\/.+/;
